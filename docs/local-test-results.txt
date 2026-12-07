@@ -1,0 +1,152 @@
+v0.2 local verification in build environment
+Node.js v22.16.0
+Command: npm run check && npm test
+
+> quality-engineering-leadership-lab@0.2.0 test
+> node --test tests/unit.test.js tests/api.test.js tests/evidence.test.js
+
+TAP version 13
+# Subtest: API enforces quality gate, isolation and review invalidation
+ok 1 - API enforces quality gate, isolation and review invalidation
+  ---
+  duration_ms: 76.260003
+  type: 'test'
+  ...
+# Subtest: stale revision cannot overwrite newer evidence
+ok 2 - stale revision cannot overwrite newer evidence
+  ---
+  duration_ms: 15.268688
+  type: 'test'
+  ...
+# Subtest: request guards and safe static routes
+ok 3 - request guards and safe static routes
+  ---
+  duration_ms: 18.376226
+  type: 'test'
+  ...
+# Subtest: missing evidence returns null without invented metrics
+ok 4 - missing evidence returns null without invented metrics
+  ---
+  duration_ms: 6.428974
+  type: 'test'
+  ...
+# Subtest: real report counts translate to evidence
+ok 5 - real report counts translate to evidence
+  ---
+  duration_ms: 2.072614
+  type: 'test'
+  ...
+# Subtest: failed evidence never qualifies as a full pass
+ok 6 - failed evidence never qualifies as a full pass
+  ---
+  duration_ms: 0.718443
+  type: 'test'
+  ...
+# Subtest: flaky evidence never qualifies as a full pass
+ok 7 - flaky evidence never qualifies as a full pass
+  ---
+  duration_ms: 0.24417
+  type: 'test'
+  ...
+# Subtest: skipped evidence never qualifies as a full pass
+ok 8 - skipped evidence never qualifies as a full pass
+  ---
+  duration_ms: 0.102089
+  type: 'test'
+  ...
+# Subtest: empty evidence never qualifies as a full pass
+ok 9 - empty evidence never qualifies as a full pass
+  ---
+  duration_ms: 0.09784
+  type: 'test'
+  ...
+# Subtest: smoke evidence never qualifies as a full pass
+ok 10 - smoke evidence never qualifies as a full pass
+  ---
+  duration_ms: 0.26094
+  type: 'test'
+  ...
+# Subtest: runner error evidence never qualifies as a full pass
+ok 11 - runner error evidence never qualifies as a full pass
+  ---
+  duration_ms: 0.615045
+  type: 'test'
+  ...
+# Subtest: invalid JSON shape rejected
+ok 12 - invalid JSON shape rejected
+  ---
+  duration_ms: 0.252427
+  type: 'test'
+  ...
+# Subtest: read evidence rejects forged inconsistent counts
+ok 13 - read evidence rejects forged inconsistent counts
+  ---
+  duration_ms: 17.920403
+  type: 'test'
+  ...
+# Subtest: pending evidence blocks GO
+ok 14 - pending evidence blocks GO
+  ---
+  duration_ms: 1.327827
+  type: 'test'
+  ...
+# Subtest: all checks passing requires human decision
+ok 15 - all checks passing requires human decision
+  ---
+  duration_ms: 1.67414
+  type: 'test'
+  ...
+# Subtest: critical-workflow failure invalidates approval
+ok 16 - critical-workflow failure invalidates approval
+  ---
+  duration_ms: 0.758477
+  type: 'test'
+  ...
+# Subtest: integration failure invalidates approval
+ok 17 - integration failure invalidates approval
+  ---
+  duration_ms: 0.13512
+  type: 'test'
+  ...
+# Subtest: security failure invalidates approval
+ok 18 - security failure invalidates approval
+  ---
+  duration_ms: 0.177477
+  type: 'test'
+  ...
+# Subtest: accessibility failure invalidates approval
+ok 19 - accessibility failure invalidates approval
+  ---
+  duration_ms: 0.095374
+  type: 'test'
+  ...
+# Subtest: invalid evidence and empty reviewer rejected
+ok 20 - invalid evidence and empty reviewer rejected
+  ---
+  duration_ms: 0.269719
+  type: 'test'
+  ...
+# Subtest: reviewer can record NO-GO even if tests pass
+ok 21 - reviewer can record NO-GO even if tests pass
+  ---
+  duration_ms: 0.112612
+  type: 'test'
+  ...
+# Subtest: same status is idempotent and retains approval
+ok 22 - same status is idempotent and retains approval
+  ---
+  duration_ms: 0.484654
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 228.87901
+
+TypeScript: 8 files transpiled with global TypeScript 5.8.3; 0 syntax diagnostics. Not full type check.
+Dependency installation blocked by DNS EAI_AGAIN; Node Playwright suite and axe not run. Independent system Chromium browser attempt blocked by administrator policy; no browser pass claimed. GitHub and Azure CI not executed.

@@ -1,0 +1,8 @@
+import {test,expect,type APIRequestContext} from '@playwright/test';
+import {checks} from '../../pages/ReleaseDashboardPage';
+async function create(request:APIRequestContext,name='API release'){const res=await request.post('/api/releases',{data:{name}});expect(res.status()).toBe(201);return await res.json();}
+test('contract: response shape and initial gate',async({request})=>{const r=await create(request);expect(r).toMatchObject({id:expect.any(String),name:'API release',revision:0,decision:null,history:[],gate:{status:'NO-GO',blockers:[...checks]}});expect(Object.keys(r.checks)).toEqual([...checks]);});
+test('server rejects direct approval with incomplete evidence',async({request})=>{const r=await create(request);const res=await request.post(`/api/releases/${r.id}/decision`,{data:{reviewer:'Reviewer',decision:'GO',revision:r.revision}});expect(res.status()).toBe(409);expect((await res.json()).error).toBe('Unresolved quality gates');});
+test('stale concurrent evidence is rejected',async({request})=>{const r=await create(request);const p=`/api/releases/${r.id}/checks/`;const results=await Promise.all([request.patch(p+'security',{data:{status:'pass',revision:0}}),request.patch(p+'integration',{data:{status:'pass',revision:0}})]);expect(results.map(x=>x.status()).sort()).toEqual([200,409]);});
+for(const name of ['', ' '.repeat(5), 'a'.repeat(101)])test(`invalid release name length ${name.length}`,async({request})=>{expect((await request.post('/api/releases',{data:{name}})).status()).toBe(400);});
+test('unknown release returns 404',async({request})=>{expect((await request.get('/api/releases/00000000-0000-0000-0000-000000000000')).status()).toBe(404);});

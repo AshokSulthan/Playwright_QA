@@ -1,0 +1,17 @@
+{
+  "name": "quality-engineering-leadership-lab",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/unit.test.js tests/api.test.js tests/evidence.test.js",
+    "test:e2e": "node scripts/run-playwright.mjs",
+    "test:smoke": "node scripts/run-playwright.mjs --project=desktop-chromium --grep @smoke",
+    "test:all": "npm test && npm run test:e2e",
+    "report": "playwright show-report",
+    "check": "node scripts/check-source.mjs"
+  },
+  "engines": {"node": ">=22"},
+  "devDependencies": {"@playwright/test": "1.57.0", "@axe-core/playwright": "4.11.0"}
+}
