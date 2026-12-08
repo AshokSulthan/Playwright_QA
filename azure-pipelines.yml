@@ -1,9 +1,9 @@
-trigger:
+﻿trigger:
   - main
 pr:
   - main
 pool:
-  vmImage: ubuntu-latest
+  vmImage: ubuntu-24.04
 steps:
   - task: NodeTool@0
     inputs:
@@ -27,3 +27,4 @@ steps:
     inputs:
       targetPath: '$(System.DefaultWorkingDirectory)/test-results'
       artifact: 'test-results'
+
