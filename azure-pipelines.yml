@@ -1,0 +1,30 @@
+﻿trigger:
+  - main
+pr:
+  - main
+pool:
+  vmImage: ubuntu-24.04
+steps:
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '22.x'
+  - script: npm ci
+    displayName: Install locked dependencies
+  - script: npm run check && npm test
+    displayName: Source, unit and API checks
+  - script: npx playwright install --with-deps chromium firefox webkit
+    displayName: Install test browsers
+  - script: npm run test:e2e
+    displayName: Cross-browser and API quality gate
+  - task: PublishTestResults@2
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: 'test-results/junit.xml'
+      failTaskOnFailedTests: true
+  - task: PublishPipelineArtifact@1
+    condition: succeededOrFailed()
+    inputs:
+      targetPath: '$(System.DefaultWorkingDirectory)/test-results'
+      artifact: 'test-results'
+

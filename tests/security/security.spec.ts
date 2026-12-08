@@ -1,0 +1,5 @@
+import {test,expect} from '@playwright/test';
+test('security headers are present',async({request})=>{const res=await request.get('/');expect(res.headers()['content-security-policy']).toContain("frame-ancestors 'none'");expect(res.headers()['x-content-type-options']).toBe('nosniff');expect(res.headers()['x-frame-options']).toBe('DENY');});
+test('cross-origin mutation rejected',async({request})=>{const res=await request.post('/api/releases',{headers:{Origin:'https://untrusted.example'},data:{name:'Synthetic'}});expect(res.status()).toBe(403);});
+test('non-JSON, malformed JSON and oversized requests rejected',async({request})=>{expect((await request.post('/api/releases',{headers:{'content-type':'text/plain'},data:'test'})).status()).toBe(415);expect((await request.post('/api/releases',{headers:{'content-type':'application/json'},data:'{'})).status()).toBe(400);expect((await request.post('/api/releases',{data:{name:'x'.repeat(9000)}})).status()).toBe(413);});
+test('server does not expose local source or prototype keys',async({request})=>{for(const p of ['/src/server.js','/.env','/constructor','/__proto__'])expect((await request.get(p)).status()).toBe(404);});
