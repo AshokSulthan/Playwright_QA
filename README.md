@@ -1,84 +1,219 @@
 # Quality Engineering Leadership Lab
 
-**v0.2 — release readiness, risk-based testing and evidence-driven quality governance**
+[![Quality gate](https://github.com/AshokSulthan/Playwright_QA/actions/workflows/quality-gate.yml/badge.svg)](https://github.com/AshokSulthan/Playwright_QA/actions/workflows/quality-gate.yml)
 
-A runnable, local-only portfolio demonstration built with Node.js and Playwright/TypeScript. It models a release board with synthetic evidence checks, backend-enforced GO/NO-GO rules, optimistic revision checks, a human review decision and review history. The dashboard also reads actual local Playwright JSON test results; those metrics are separate from the manually entered release checks. No employer systems, real customer data, credentials or production deployment are involved.
+## About the Project
 
-## Quick start
+I built this project to explore how test automation can support release decisions beyond traditional pass/fail reporting.
 
-Requirements: Node.js 22+, npm, Git. From the project directory:
+The application simulates a release management workflow where quality teams can review test evidence, track release criteria, identify risks, and make GO/NO-GO decisions before approving a release.
 
-```powershell
-npm install
-npx playwright install chromium firefox webkit
-npm run check
-npm test
-npm run test:e2e
-npm run report
+The focus is on building a maintainable automation framework, integrating it with CI/CD, and making test results useful for release decisions.
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Playwright | UI and API automation |
+| TypeScript | Automation framework |
+| Node.js | Backend and business logic |
+| JavaScript, HTML, CSS | Application dashboard |
+| axe-core | Accessibility testing |
+| GitHub Actions | Continuous integration |
+| Azure DevOps | Additional pipeline configuration |
+| Git | Version control |
+
+## Key Features
+
+- Page Object Model with reusable fixtures and test data.
+- Cross-browser testing using Chromium, Firefox, and WebKit.
+- Mobile browser testing using Android and iOS device emulation.
+- API testing, request validation, and negative scenarios.
+- Accessibility testing using axe-core.
+- Application-level security checks.
+- Release readiness dashboard with GO/NO-GO decisions.
+- Human approval and review history.
+- Automated HTML, JSON, and JUnit test reports.
+- Screenshots, videos, and traces for failed tests.
+
+## Test Results
+
+The framework was successfully validated through GitHub Actions using Node.js 22 and Ubuntu 24.04.
+
+| Validation | Result |
+|---|---|
+| JavaScript syntax checks | 9/9 passed |
+| Unit and API-related tests | 22/22 passed |
+| Playwright test executions | 53/53 passed |
+| Total test executions | 75 |
+| Failed tests | 0 |
+| Playwright execution time | 36.7 seconds |
+| Reported npm dependency vulnerabilities | 0 |
+| CI quality gate | Passed |
+
+[View GitHub Actions execution](https://github.com/AshokSulthan/Playwright_QA/actions/runs/47988415403)
+
+## Project Structure
+
+```text
+Playwright_QA/
+├── .github/
+│   └── workflows/
+├── docs/
+├── fixtures/
+├── pages/
+├── public/
+├── scripts/
+├── src/
+├── test-data/
+├── tests/
+│   ├── accessibility/
+│   ├── api/
+│   ├── e2e/
+│   └── security/
+├── playwright.config.ts
+├── azure-pipelines.yml
+├── package.json
+├── package-lock.json
+└── README.md
 ```
 
-The first `npm install` generates `package-lock.json`. Commit it with the source; CI intentionally uses `npm ci`. Dependencies are pinned directly, but the lockfile is required for reproducible transitive dependencies. On Linux, if browsers need OS dependencies, run `npx playwright install --with-deps chromium firefox webkit` on a supported distribution.
+## Getting Started
 
-To view the dashboard (a separate local server on port 4173):
+### Prerequisites
 
-```powershell
+- Node.js 22 or higher
+- npm
+- Git
+
+Clone the repository:
+
+```bash
+git clone https://github.com/AshokSulthan/Playwright_QA.git
+cd Playwright_QA
+```
+
+Install dependencies:
+
+```bash
+npm ci
+npx playwright install chromium firefox webkit
+```
+
+Start the application:
+
+```bash
 npm start
 ```
 
-Open http://127.0.0.1:4173. The test suite starts its own server on port 4174, so the dashboard can remain open. Refresh evidence after the suite finishes. To stop either server press Ctrl+C. The local evidence file is ignored by Git; do not commit generated reports. If a run is interrupted or cannot generate a report, the dashboard should show no evidence or a NOT VERIFIED result. Do not run simultaneous suite wrappers against the same report directory.
+Open http://localhost:4173 in your browser.
 
-## Demonstration
+## Running Tests
 
-1. Create a fictional release. All four synthetic checks begin pending; the server rejects GO.
-2. Mark all checks pass. The status becomes READY FOR REVIEW, not GO.
-3. Enter a demo reviewer and approve GO. The review is recorded in the in-memory history.
-4. Change any check. The earlier decision is invalidated. Concurrent stale updates are rejected.
-5. Run the full Playwright suite and refresh evidence. The dashboard displays measured pass/fail/flaky/skipped counts from its JSON report, independently of synthetic release checks.
+Run source validation:
 
-## Framework and coverage
+```bash
+npm run check
+```
 
-| Layer | Approach |
-|---|---|
-| Business rules | Node test runner, deterministic gate and evidence rules |
-| HTTP integration | Real local server, negative cases, concurrency and request validation |
-| UI | Playwright TypeScript, page object, custom fixture, data-driven tests |
-| Browser matrix | Desktop Chromium, Firefox, WebKit; emulated Pixel 7 and iPhone 13 |
-| API | Playwright request fixture, response-shape checks, revision and gate enforcement |
-| Accessibility | axe-core scans on desktop and emulated mobile Chromium; keyboard smoke |
-| Security smoke | CSP/frame protection, origin/host checks, malformed input, path allowlist |
-| Reports | Playwright HTML, JSON, JUnit; trace, screenshot and video on failure |
-| CI | GitHub Actions and optional Azure Pipelines configurations |
+Run unit and API-related tests:
 
-The configuration declares 53 Playwright test executions (40 UI, 2 axe scans, 11 API/security) across six projects. Actual counts and results must be taken from the report, not from this estimate. Mobile device profiles emulate browser settings; they do not test native apps or physical devices. The optional smoke command (`npm run test:smoke`) runs only tagged desktop Chromium tests and cannot produce a full PASS evidence status. A full wrapper run rejects failures, skips, flaky results, zero tests and missing JSON evidence. It records CI commit metadata when available. No tests are deliberately marked expected-to-fail. The browser suite tests this lab, not an external production system.
+```bash
+npm test
+```
+
+Run the Playwright suite:
+
+```bash
+npm run test:e2e
+```
+
+Run smoke tests:
+
+```bash
+npm run test:smoke
+```
+
+Open the Playwright HTML report:
+
+```bash
+npm run report
+```
+
+The automated browser tests use a separate server on port 4174, allowing the application dashboard to remain open during execution.
+
+## Release Management Workflow
+
+The application follows a simple release approval process.
+
+1. Create a release.
+2. Review critical workflow, integration, security, and accessibility checks.
+3. Update the release criteria based on available evidence.
+4. Review the overall release readiness.
+5. Record a GO or NO-GO decision.
+
+Passing all checks does not automatically approve a release. A reviewer must make the final decision.
+
+If a check changes after approval, the previous decision is invalidated and the release requires another review.
+
+Actual Playwright execution results are displayed separately from the manually entered release criteria.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  UI[Release dashboard] --> API[Local HTTP API]
-  API --> Rules[Deterministic gate rules]
-  Rules --> State[In-memory release and review history]
-  Reviewer[Demo reviewer] --> UI
-  Tests[Node and Playwright suites] --> API
-  Tests --> CI[CI quality gate]
-  Tests --> JSON[Playwright JSON report]
-  JSON --> Evidence[Evidence summary]
-  Evidence --> API
+    A[Release Dashboard] --> B[Node.js API]
+    B --> C[Release Quality Rules]
+    C --> D[Release State and Review History]
+    E[Playwright Tests] --> B
+    E --> F[GitHub Actions]
+    E --> G[Test Reports]
+    G --> A
 ```
 
-Passing automated tests and passing synthetic checks are distinct. The dashboard never automatically sets manual check statuses or approves releases from its test report. The evidence summary is a local convenience, not signed CI attestation or evidence for a particular release.
+## CI/CD
+
+GitHub Actions runs the following steps:
+
+1. Install dependencies using the lockfile.
+2. Validate source files.
+3. Execute unit and API-related tests.
+4. Install Playwright browsers.
+5. Execute the automated test suite.
+6. Publish test reports and execution artifacts.
+
+The CI runner is pinned to Ubuntu 24.04 to maintain compatibility with the current Playwright version.
+
+An Azure DevOps pipeline configuration is also included for future integration.
 
 ## Documentation
 
-- [Risk and coverage matrix](docs/risk-matrix.md)
-- [ADR-001 — separate evidence and decision](docs/adr-001.md)
-- [ADR-002 — test evidence and optimistic revisions](docs/adr-002.md)
-- [Product brief and acceptance criteria](docs/product-brief.md)
-- [Release readiness checklist](docs/release-readiness.md)
-- [Verification results](docs/local-test-results.txt)
-- [Security and limitations](SECURITY.md)
-- [PR preparation](docs/pr-guide.md)
+- [Risk and Coverage Matrix](docs/risk-matrix.md)
+- [Product Brief and Acceptance Criteria](docs/product-brief.md)
+- [Release Readiness Checklist](docs/release-readiness.md)
+- [Architecture Decision Record 001](docs/adr-001.md)
+- [Architecture Decision Record 002](docs/adr-002.md)
+- [Security and Limitations](SECURITY.md)
 
-## Current verification status
+## Current Limitations
 
-The v0.2 source passed the local Node.js test suite and JavaScript syntax checks. The TypeScript files passed a syntax/transpilation check using a globally available compiler, not a full type check. The container could not install npm packages (DNS failure) and an independent Chromium browser attempt was blocked by the environment; therefore, v0.2 Playwright/axe execution, dependency audit, and CI are not yet verified. The earlier v0.1 report of 4 passing executions does not establish v0.2 results. Run the steps above and attach your own evidence before claiming a browser/CI pass. This is an AI-assisted starter, intended to be reviewed, understood and extended by the portfolio owner.
+- The application uses synthetic data and in-memory storage.
+- Mobile tests use browser emulation, not physical devices.
+- Security tests cover basic application controls and are not a replacement for penetration testing.
+- Full TypeScript type checking is not yet configured.
+- Azure DevOps pipeline execution has not been independently verified.
+- The application currently runs locally.
+
+## Future Improvements
+
+- Publicly accessible application demo.
+- Published test execution reports.
+- Docker-based execution.
+- Performance and load testing.
+- API contract testing with additional service dependencies.
+- Persistent release history.
+- Improved test analytics and failure investigation.
+
+---
+
+This is a personal engineering portfolio project. All application data and release scenarios are synthetic and are not associated with any employer or production system.
